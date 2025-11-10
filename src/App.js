@@ -1,23 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from 'react';
 
 function App() {
+  const [number, setNumber] = useState('...');
+
+  function num() {
+    return Math.floor(Math.random() * 100);
+  }
+
+  function handleChangeNumber(numero) {
+    setNumber(numero);
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h1>Gere um número aleatório de 1 a 100</h1>
+      <h2>Seu número é: {number}</h2>
+      <button onClick={() => handleChangeNumber(num())}>Gerar</button>
     </div>
   );
 }
